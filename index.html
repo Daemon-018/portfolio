@@ -105,6 +105,17 @@ section{padding:90px 0}
 .skill-list .bar{width:42%;height:5px;background:var(--bg2);border-radius:3px;overflow:hidden;position:relative}
 .skill-list .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--cyan));border-radius:3px}
 .skill-list .lvl{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted)}
+/* timeline */
+.timeline{position:relative;padding-left:28px}
+.timeline::before{content:'';position:absolute;left:8px;top:4px;bottom:4px;width:2px;background:linear-gradient(180deg,var(--green),var(--cyan),transparent)}
+.tl-item{position:relative;padding:0 0 30px 12px}
+.tl-item::before{
+  content:'';position:absolute;left:-24px;top:6px;width:12px;height:12px;border-radius:50%;
+  background:var(--bg);border:2px solid var(--green);box-shadow:0 0 10px rgba(0,255,157,.5);
+}
+.tl-item .yr{font-family:'JetBrains Mono',monospace;color:var(--green);font-size:13px;letter-spacing:1px}
+.tl-item h4{font-size:16px;margin:4px 0 6px}
+.tl-item p{color:var(--muted);font-size:13.5px}
 /* projects */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
 .card{
@@ -129,7 +140,7 @@ section{padding:90px 0}
 .card .links a{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--green);text-decoration:none}
 .card .links a:hover{text-decoration:underline}
 .card .links a.alt{color:var(--muted)}
-/* skills section grid */
+/* skills */
 .skill-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
 .skill-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px}
 .skill-card .icon{font-size:22px;margin-bottom:10px}
@@ -172,6 +183,7 @@ footer .heart{color:var(--red)}
     <a href="#" class="logo">Daemon-018<span>@</span>~$</a>
     <ul class="nav-links" id="navLinks">
       <li><a href="#about">~/about</a></li>
+      <li><a href="#journey">~/journey</a></li>
       <li><a href="#projects">~/projects</a></li>
       <li><a href="#skills">~/skills</a></li>
       <li><a href="#blog">~/blog</a></li>
@@ -183,17 +195,18 @@ footer .heart{color:var(--red)}
 
 <header class="hero">
   <div class="container">
-    <span class="tag">// cybersecurity · ethical hacking · AI systems</span>
+    <span class="tag">// cybersecurity · ethical hacking · AI systems · defence tech</span>
     <h1>I build secure things,<br><span class="grad">and break others.</span></h1>
     <p class="sub"><span class="mono">$ whoami</span> → Gedela Hemanth <span class="mono">alias <span style="color:var(--green)">Daemon-018</span></span><span class="cursor">&nbsp;</span></p>
-    <p style="color:var(--muted);margin-top:12px;font-size:15px;max-width:620px">Termux developer · ethical hacker &amp; pentester · AI systems builder. I turn Android terminals into offensive security labs, and I document every exploit.</p>
+    <p style="color:var(--muted);margin-top:12px;font-size:15px;max-width:640px">Termux developer · ethical hacker &amp; pentester (red + blue team) · AI systems builder · defence tech researcher. I run my entire attack lab from an Android phone — no proot, no excuses.</p>
     <div class="cta">
       <a class="btn btn-primary" href="#projects">▶ view projects</a>
       <a class="btn btn-ghost" href="#contact">contact me</a>
     </div>
     <div class="meta">
       <div class="line"><span class="prompt">root@daemon-018:~$</span> <span>whoami && uname -a</span></div>
-      <div class="line"><span class="prompt">➜</span> <span>Gedela Hemanth · JNTU-GV EEE · Termux on Android</span></div>
+      <div class="line"><span class="prompt">➜</span> <span>Gedela Hemanth · JNTU-GV EEE R23 · Termux on Android</span></div>
+      <div class="line"><span class="prompt">➜</span> <span>red team → blue team → bug bounty → govt cyber (CERT-In / DRDO)</span></div>
     </div>
   </div>
 </header>
@@ -207,16 +220,20 @@ footer .heart{color:var(--red)}
     </div>
     <div class="about-grid">
       <div class="about-text">
-        <p>I'm an <strong>Electrical &amp; Electronics Engineering</strong> student at <strong class="hl">JNTU-GV</strong>, and a self-taught <strong class="hl">cybersecurity researcher</strong> who runs his entire attack lab from an Android phone via Termux — no proot, no excuses.</p>
-        <p>My work sits at the intersection of <strong class="hl">offensive security</strong>, <strong class="hl">AI engineering</strong>, and <strong class="hl">embedded/defence tech</strong>. I build autonomous AI agents, WiFi auditing toolkits, and signal-absorption hardware for defence research.</p>
-        <p>When I'm not breaking things, I'm writing about it on my blog — turning complex attacks into tutorials anyone can follow.</p>
+        <p>I'm <strong class="hl">Gedela Hemanth</strong> — an <strong>Electrical &amp; Electronics Engineering</strong> student at <strong class="hl">JNTU-GV</strong> (R23, 3rd Year) and a self-taught <strong class="hl">cybersecurity researcher</strong>. My whole attack lab runs on an Android phone via Termux — 215+ apt packages, custom-built tools, no proot, no VM.</p>
+        <p>My security interests span the full spectrum: <strong class="hl">red teaming</strong> (offensive — pentesting, WiFi auditing, recon) and <strong class="hl">blue teaming</strong> (defensive — hardening, analysis, monitoring). I'm building toward CTF practice, bug bounty platforms (HackerOne / Bugcrowd), and government cybersecurity roles like <strong>CERT-In Scientist-B</strong> and DRDO.</p>
+        <p>On the build side, I create open-source tools that turn Android into a real dev + security workstation — from AI coding on Termux (<strong>Claude-termux</strong>) to WiFi audit toolkits (<strong>NetForge / DWK</strong>) to AI assistants (<strong>J.A.R.V.I.S. PWA</strong>). I also work on <strong class="hl">defence tech</strong> research: X-band radar signal absorbers for MSME submissions, currently at ₹350 prototype stage.</p>
+        <p>When I'm not breaking or building, I'm creating content — a <strong class="hl">cybersecurity series in Telugu + English (Tenglish)</strong> for YouTube/Shorts, turning complex attacks into 60-second lessons anyone can follow, and documenting everything on my blog.</p>
       </div>
       <div class="panel">
         <h3>// current status</h3>
         <ul class="skill-list">
           <li><span>⚡ Active project</span><span class="lvl" style="color:var(--green)">Signal Absorber (X-band)</span></li>
           <li><span>🎓 Studying</span><span class="lvl">JNTU-GV · EEE R23</span></li>
-          <li><span>🔐 Focus</span><span class="lvl">Offensive security</span></li>
+          <li><span>🔐 Focus</span><span class="lvl">Red + blue team</span></li>
+          <li><span>💰 Goal</span><span class="lvl">Bug bounty</span></li>
+          <li><span>🏛️ Target</span><span class="lvl">CERT-In / DRDO</span></li>
+          <li><span>🎬 Creating</span><span class="lvl">Telugu cyber series</span></li>
           <li><span>🤖 Building</span><span class="lvl">AI agents &amp; automation</span></li>
           <li><span>📝 Blogging</span><span class="lvl">daemon-018.blogspot.com</span></li>
         </ul>
@@ -225,10 +242,47 @@ footer .heart{color:var(--red)}
   </div>
 </section>
 
-<section id="projects" style="padding-top:0">
+<section id="journey" style="padding-top:0">
   <div class="container">
     <div class="section-head">
       <span class="num">02.</span>
+      <h2>my journey</h2>
+      <span class="line"></span>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <span class="yr">2025</span>
+        <h4>Started the security grind</h4>
+        <p>Turned my Android phone into a dev + pentest workstation with Termux. Built the Claude-termux setup so AI coding runs natively — no proot, no chroot.</p>
+      </div>
+      <div class="tl-item">
+        <span class="yr">2026 · Early</span>
+        <h4>AI assistants &amp; WiFi toolkits</h4>
+        <p>Shipped J.A.R.V.I.S. PWA (ChatGPT-style assistant) and the DWK / NetForge WiFi audit &amp; purple-team toolkit (Kotlin) — full APK build, rebrand, and smali-level fixes.</p>
+      </div>
+      <div class="tl-item">
+        <span class="yr">2026 · Jul</span>
+        <h4>MSME Hackathon 6.0 submission</h4>
+        <p>Submitted Smart ID Card — child safety / POCSO prevention idea with SIM-telecom deployment angle. Ran MSME defence-tech analysis across 5 hackathon editions.</p>
+      </div>
+      <div class="tl-item">
+        <span class="yr">2026 · Jul</span>
+        <h4>Launched the blog</h4>
+        <p>Started daemon-018.blogspot.com — cybersecurity + AI content. First post: "Top 5 AI Security Threats in 2026".</p>
+      </div>
+      <div class="tl-item">
+        <span class="yr">2026 · Now</span>
+        <h4>Defence research &amp; content</h4>
+        <p>Working on X-band radar signal absorber (India-first MSME defence project). Building a Telugu cybersecurity video series. Preparing for CERT-In Scientist-B (GATE EC) + bug bounty path.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects" style="padding-top:0">
+  <div class="container">
+    <div class="section-head">
+      <span class="num">03.</span>
       <h2>featured projects</h2>
       <span class="line"></span>
     </div>
@@ -249,17 +303,31 @@ footer .heart{color:var(--red)}
       </div>
       <div class="card">
         <div class="proj-tag">security · android</div>
-        <h3>DWK — Daemon WiFi Kit</h3>
-        <p>Advanced WiFi audit &amp; purple-team toolkit for Android — network reconnaissance, auditing, and defensive testing in one kit.</p>
-        <div class="langs"><span>Kotlin</span><span>Android</span><span>Security</span></div>
+        <h3>NetForge / DWK</h3>
+        <p>WiFi audit &amp; purple-team toolkit for Android — network recon, dictionary + bruteforce attack engine, passlist generator, queue management. Rebuilt from WIBR+ at smali level.</p>
+        <div class="langs"><span>Kotlin</span><span>Android</span><span>Smali</span></div>
         <div class="links"><a href="https://github.com/Daemon-018/DWK" target="_blank">repo ↗</a><span class="mono" style="color:var(--yellow);font-size:11px">private</span></div>
       </div>
       <div class="card">
         <div class="proj-tag">defence · research</div>
         <h3>Signal Absorber (X-band)</h3>
-        <p>Radar signal absorption research for defence applications — X-band (8–12 GHz) absorber design, targeting India-first military tech.</p>
+        <p>Radar signal absorption research for defence applications — X-band (8–12 GHz) absorber design, targeting India-first military tech. Prototype budget ₹350.</p>
         <div class="langs"><span>RF</span><span>Materials</span><span>MSME</span></div>
         <div class="links"><a href="https://daemon-018.blogspot.com" target="_blank" class="alt">in progress</a></div>
+      </div>
+      <div class="card">
+        <div class="proj-tag">hackathon · social impact</div>
+        <h3>MSME Smart ID Card</h3>
+        <p>Child safety / POCSO prevention submission — Smart ID Card with SIM-telecom deployment angle, submitted to MSME Hackathon 6.0.</p>
+        <div class="langs"><span>IoT</span><span>Edge AI</span><span>LoRa</span></div>
+        <div class="links"><a href="https://daemon-018.blogspot.com" target="_blank" class="alt">submission</a></div>
+      </div>
+      <div class="card">
+        <div class="proj-tag">ai · education</div>
+        <h3>Study AI</h3>
+        <p>Persistent study companion — intent-detection AI chat, syllabus-aware learning, connected to WhatsApp. Built to power JNTU-GV R23 notes.</p>
+        <div class="langs"><span>Python</span><span>AI</span><span>WhatsApp</span></div>
+        <div class="links"><a href="https://daemon-018.blogspot.com" target="_blank" class="alt">in development</a></div>
       </div>
     </div>
   </div>
@@ -268,17 +336,19 @@ footer .heart{color:var(--red)}
 <section id="skills" style="padding-top:0">
   <div class="container">
     <div class="section-head">
-      <span class="num">03.</span>
+      <span class="num">04.</span>
       <h2>skills &amp; stack</h2>
       <span class="line"></span>
     </div>
     <div class="skill-cards">
-      <div class="skill-card"><div class="icon">🛡️</div><h4>Offensive Security</h4><p>Penetration testing, WiFi auditing, recon methodology, ethical hacking — documented end-to-end.</p></div>
+      <div class="skill-card"><div class="icon">🔴</div><h4>Red Teaming</h4><p>Penetration testing, WiFi auditing, recon methodology, attack chains — practiced and documented on my own hardware.</p></div>
+      <div class="skill-card"><div class="icon">🔵</div><h4>Blue Teaming</h4><p>Defensive hardening, analysis, monitoring, incident mindset — both sides of the kill chain.</p></div>
       <div class="skill-card"><div class="icon">🐍</div><h4>Python</h4><p>Automation, security tooling, AI agents, data processing. 40+ packages in my Termux arsenal.</p></div>
-      <div class="skill-card"><div class="icon">📱</div><h4>Termux / Android</h4><p>Full dev environment on Android — package management, binary porting, APK reversing, system maintenance.</p></div>
-      <div class="skill-card"><div class="icon">🤖</div><h4>AI Engineering</h4><p>Autonomous agents, AI assistants (PWA), automation pipelines, LLM integration.</p></div>
+      <div class="skill-card"><div class="icon">📱</div><h4>Android / Termux</h4><p>Full dev environment on Android — package management, binary porting, APK reversing, smali patching, Kotlin app builds.</p></div>
+      <div class="skill-card"><div class="icon">🤖</div><h4>AI Engineering</h4><p>Autonomous agents (Hermes), AI assistants (PWA), automation pipelines, LLM integration.</p></div>
       <div class="skill-card"><div class="icon">🌐</div><h4>Web Dev</h4><p>Static sites, PWAs, Hugo blogs, responsive frontends — deployed to GitHub Pages &amp; Blogger.</p></div>
       <div class="skill-card"><div class="icon">📡</div><h4>Defence Tech</h4><p>Signal absorption research (X-band radar), MSME defence projects, hardware-software integration.</p></div>
+      <div class="skill-card"><div class="icon">🎬</div><h4>Content Creation</h4><p>Cybersecurity Shorts scripts in Telugu + English — hook, demo, CTA format built for retention.</p></div>
     </div>
   </div>
 </section>
@@ -286,7 +356,7 @@ footer .heart{color:var(--red)}
 <section id="blog" style="padding-top:0">
   <div class="container">
     <div class="section-head">
-      <span class="num">04.</span>
+      <span class="num">05.</span>
       <h2>latest from the blog</h2>
       <span class="line"></span>
     </div>
@@ -294,7 +364,7 @@ footer .heart{color:var(--red)}
       <span class="date">2026-07-15</span>
       <div>
         <h3>Top 5 AI Security Threats in 2026 (And How to Protect Yourself)</h3>
-        <p>Breaking down the AI attack surface of 2026 — and what you can do about it. → daemon-018.blogspot.com</p>
+        <p>Breaking down the AI attack surface of 2026 — AI-generated phishing, OTP scams, Android malware — and what you can do about it. → daemon-018.blogspot.com</p>
       </div>
     </a>
     <div style="margin-top:18px">
@@ -306,7 +376,7 @@ footer .heart{color:var(--red)}
 <section id="contact" style="padding-top:0">
   <div class="container">
     <div class="section-head">
-      <span class="num">05.</span>
+      <span class="num">06.</span>
       <h2>get in touch</h2>
       <span class="line"></span>
     </div>
@@ -338,15 +408,6 @@ footer .heart{color:var(--red)}
 </footer>
 
 <script>
-// terminal typing effect in hero
-(function(){
-  const lines = [
-    'whoami && uname -a',
-    'Gedela Hemanth · JNTU-GV EEE · Termux on Android',
-    '~/projects/portfolio $ _'
-  ];
-  // simple rotating prompt flavor
-})();
 // close mobile nav on link click
 document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => {
   document.getElementById('navLinks').classList.remove('open');

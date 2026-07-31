@@ -91,26 +91,7 @@ section{padding:90px 0}
 .section-head h2{font-size:clamp(1.6rem,3.5vw,2.2rem);font-weight:700}
 .section-head .line{flex:1;height:1px;background:var(--border)}
 /* about */
-.about-grid{display:grid;grid-template-columns:1.2fr .5fr .8fr;gap:32px;align-items:start}
-.photo-wrap{text-align:center}
-.photo-frame{
-  position:relative;border-radius:14px;padding:6px;overflow:hidden;
-  background:linear-gradient(135deg,rgba(0,255,157,.5),rgba(0,212,255,.3));
-}
-.photo-frame::before{
-  content:'';position:absolute;inset:0;
-  background-image:linear-gradient(rgba(0,255,157,.12) 1px,transparent 1px),
-                   linear-gradient(90deg,rgba(0,255,157,.12) 1px,transparent 1px);
-  background-size:22px 22px;pointer-events:none;z-index:1;
-}
-.photo-frame img{
-  display:block;width:100%;height:auto;border-radius:9px;
-  filter:grayscale(20%) contrast(1.05);transition:filter .3s;
-}
-.photo-frame:hover img{filter:grayscale(0%)}
-.photo-caption{
-  margin-top:10px;font-size:12px;color:var(--green);letter-spacing:1px;
-}
+.about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:start}
 .about-text p{color:var(--muted);margin-bottom:16px;font-size:15.5px}
 .about-text strong{color:var(--text)}
 .about-text .hl{color:var(--green)}
@@ -191,7 +172,6 @@ footer .heart{color:var(--red)}
   .nav-links.open{display:flex}
   .menu-btn{display:block}
   .about-grid{grid-template-columns:1fr}
-  .photo-wrap{max-width:320px;margin:0 auto}
   section{padding:70px 0}
 }
 </style>
@@ -244,12 +224,6 @@ footer .heart{color:var(--red)}
         <p>My security interests span the full spectrum: <strong class="hl">red teaming</strong> (offensive — pentesting, WiFi auditing, recon) and <strong class="hl">blue teaming</strong> (defensive — hardening, analysis, monitoring). I'm building toward CTF practice, bug bounty platforms (HackerOne / Bugcrowd), and government cybersecurity roles like <strong>CERT-In Scientist-B</strong> and DRDO.</p>
         <p>On the build side, I create open-source tools that turn Android into a real dev + security workstation — from AI coding on Termux (<strong>Claude-termux</strong>) to WiFi audit toolkits (<strong>NetForge / DWK</strong>) to AI assistants (<strong>J.A.R.V.I.S. PWA</strong>). I also work on <strong class="hl">defence tech</strong> research: X-band radar signal absorbers for MSME submissions, currently at ₹350 prototype stage.</p>
         <p>When I'm not breaking or building, I'm creating content — a <strong class="hl">cybersecurity series in Telugu + English (Tenglish)</strong> for YouTube/Shorts, turning complex attacks into 60-second lessons anyone can follow, and documenting everything on my blog.</p>
-      </div>
-      <div class="photo-wrap">
-        <div class="photo-frame">
-          <img src="assets/photo.webp" alt="Gedela Hemanth (Daemon-018)" loading="lazy">
-        </div>
-        <div class="photo-caption mono">// daemon-018 // gedela hemanth</div>
       </div>
       <div class="panel">
         <h3>// current status</h3>

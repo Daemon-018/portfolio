@@ -4,112 +4,145 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Gedela Hemanth | @Daemon-018 — Portfolio</title>
-  <meta name="description" content="Gedela Hemanth (Daemon-018) — aspiring penetration tester and cybersecurity practitioner.">
+  <meta name="description" content="Gedela Hemanth (@Daemon-018) — BTech student building local-first AI agents, Android tools, and defensive security apps.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root { --bg:#282C33; --gray:#ABB2BF; --primary:#C778DD; --white:#FFFFFF; }
+    :root {
+      --bg: #0f1320;
+      --surface: #151a2d;
+      --border: #2a3350;
+      --gray: #9aa5ce;
+      --muted: #6f7ba8;
+      --primary: #bb9af7;
+      --accent: #73daca;
+      --blue: #7aa2f7;
+      --white: #e6ebff;
+    }
     *{margin:0;padding:0;box-sizing:border-box}
     html{scroll-behavior:smooth}
-    body{font-family:'Fira Code',monospace;background:var(--bg);color:var(--gray);line-height:1.6;overflow-x:hidden}
+    body{
+      font-family:'Fira Code',monospace;
+      background:
+        radial-gradient(900px 500px at 85% -10%, rgba(122,162,247,.12), transparent 60%),
+        radial-gradient(700px 420px at 10% 18%, rgba(115,218,202,.08), transparent 60%),
+        var(--bg);
+      color:var(--gray);
+      line-height:1.6;
+      overflow-x:hidden;
+    }
     a{color:inherit;text-decoration:none}
     img{max-width:100%;height:auto;display:block}
-    .container{max-width:1024px;width:100%;margin:0 auto;padding:0 16px}
-    .media-bar{position:fixed;left:17px;top:0;display:flex;flex-direction:column;align-items:center;gap:8px;z-index:10}
-    .media-bar .line{width:1px;height:191px;background:var(--gray)}
-    .media-bar a{width:32px;height:32px;display:flex;align-items:center;justify-content:center;opacity:.9}
-    .media-bar a:hover{opacity:1}
+    .container{max-width:1040px;width:100%;margin:0 auto;padding:0 16px}
+    .media-bar{position:fixed;left:18px;top:0;display:flex;flex-direction:column;align-items:center;gap:8px;z-index:10}
+    .media-bar .line{width:1px;height:180px;background:var(--border)}
+    .media-bar a{width:32px;height:32px;display:flex;align-items:center;justify-content:center;opacity:.85;transition:opacity .2s,transform .2s}
+    .media-bar a:hover{opacity:1;transform:translateY(-2px)}
     .media-bar img{width:21px;height:21px}
-    header{position:sticky;top:0;background:rgba(40,44,51,.97);z-index:20;backdrop-filter:blur(4px)}
-    .header-inner{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:24px 0 8px;flex-wrap:wrap}
-    .logo{display:flex;align-items:center;gap:8px;color:var(--white);font-weight:700;font-size:16px}
+    header{position:sticky;top:0;background:rgba(15,19,32,.9);z-index:20;backdrop-filter:blur(8px);border-bottom:1px solid rgba(42,51,80,.45)}
+    .header-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;flex-wrap:wrap}
+    .logo{display:flex;align-items:center;gap:10px;color:var(--white);font-weight:700;font-size:16px}
     .logo-mark{width:16px;height:16px;position:relative;flex:0 0 16px}
-    .logo-mark::before,.logo-mark::after{content:'';position:absolute;background:var(--white)}
-    .logo-mark::before{inset:0}
-    .logo-mark::after{inset:4px;background:var(--bg)}
+    .logo-mark::before,.logo-mark::after{content:'';position:absolute;background:linear-gradient(135deg,var(--blue),var(--primary))}
+    .logo-mark::before{inset:0;border-radius:3px}
+    .logo-mark::after{inset:4px;background:var(--bg);border-radius:1px}
     nav ul{display:flex;list-style:none;gap:24px;flex-wrap:wrap}
-    nav a{color:var(--gray);font-size:16px}
+    nav a{color:var(--gray);font-size:15px;transition:color .2s}
     nav a span{color:var(--primary)}
     nav a:hover, nav a.active{color:var(--white);font-weight:500}
-    .hero{display:flex;gap:24px;align-items:center;justify-content:space-between;padding:clamp(32px,6vw,62px) 0 24px}
-    .hero-left{flex:1 1 320px;max-width:537px}
-    .hero h1{font-size:clamp(24px,4vw,32px);font-weight:600;color:var(--white);line-height:1.4;margin-bottom:24px}
+    .hero{display:flex;gap:28px;align-items:center;justify-content:space-between;padding:clamp(36px,6vw,68px) 0 24px}
+    .hero-left{flex:1 1 340px;max-width:560px}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border:1px solid var(--border);background:var(--surface);border-radius:999px;font-size:12px;color:var(--accent);margin-bottom:18px}
+    .eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+    .hero h1{font-size:clamp(26px,4vw,35px);font-weight:700;color:var(--white);line-height:1.35;margin-bottom:18px}
     .hero h1 span{color:var(--primary)}
-    .hero p{margin-bottom:24px;max-width:463px}
-    .btn{display:inline-flex;align-items:center;padding:8px 16px;border:1px solid var(--primary);color:var(--white);font:500 16px 'Fira Code',monospace;background:transparent;cursor:pointer}
-    .btn:hover{background:rgba(199,120,221,.2)}
-    .btn.secondary{border-color:var(--gray);color:var(--gray)}
-    .btn.secondary:hover{background:rgba(171,178,191,.2)}
-    .hero-right{flex:1 1 280px;width:469px;max-width:100%}
+    .hero h1 em{font-style:normal;color:var(--accent)}
+    .hero p{margin-bottom:24px;max-width:500px;font-size:15px}
+    .hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border:1px solid var(--primary);color:var(--white);font:500 14px 'Fira Code',monospace;background:rgba(187,154,247,.06);border-radius:6px;cursor:pointer;transition:background .2s,border-color .2s,transform .15s}
+    .btn:hover{background:rgba(187,154,247,.2);transform:translateY(-1px)}
+    .btn.secondary{border-color:var(--border);color:var(--gray);background:var(--surface)}
+    .btn.secondary:hover{border-color:var(--blue);color:var(--white);background:rgba(122,162,247,.12)}
+    .hero-right{flex:1 1 280px;width:440px;max-width:100%}
     .hero-image-wrap{position:relative;width:100%;min-height:280px;aspect-ratio:469/386}
-    .hero-image-wrap .logo-bg{position:absolute;left:0;top:22%;width:33%;max-width:155px;height:auto;z-index:0}
+    .hero-image-wrap .logo-bg{position:absolute;left:0;top:22%;width:33%;max-width:155px;height:auto;z-index:0;opacity:.85}
     .hero-image-wrap .person{position:absolute;left:3%;top:0;width:94%;height:100%;object-fit:contain;object-position:bottom;z-index:1}
-    .hero-image-wrap .dots{position:absolute;right:3%;bottom:18%;top:auto;z-index:2}
-    .status{display:flex;align-items:center;gap:10px;border:1px solid var(--gray);padding:8px;background:var(--bg);width:100%;max-width:402px;margin-left:auto;position:relative;z-index:2}
-    .status .sq{width:16px;height:16px;background:var(--primary);flex:0 0 16px}
+    .hero-image-wrap .dots{position:absolute;right:3%;bottom:18%;z-index:2}
+    .status{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:8px;padding:10px 12px;background:var(--surface);width:100%;max-width:410px;margin-left:auto;position:relative;z-index:2;font-size:13px}
+    .status .sq{width:12px;height:12px;border-radius:3px;background:var(--primary);flex:0 0 12px;box-shadow:0 0 10px rgba(187,154,247,.6)}
     .status strong{color:var(--white);font-weight:600}
     .quote-wrap{display:flex;justify-content:flex-end;padding:24px 0 clamp(40px,6vw,74px)}
-    .quote-inner{max-width:712px;width:100%}
-    .quote{position:relative;border:1px solid var(--gray);padding:clamp(20px,3vw,32px);background:var(--bg);color:var(--white);font-size:clamp(18px,2.5vw,24px);font-weight:500}
-    .qmark{position:absolute;font-size:32px;color:var(--gray);background:var(--bg);padding:0 8px;line-height:1}
-    .qmark.tl{top:-14px;left:11px}.qmark.br{bottom:-18px;right:15px}
-    .quote-author{border:1px solid var(--gray);border-top:none;padding:16px;width:fit-content;margin-left:auto;color:var(--white)}
-    section.block{padding:0 0 clamp(56px,8vw,106px)}
-    .sec-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:clamp(24px,4vw,48px);flex-wrap:wrap}
+    .quote-inner{max-width:680px;width:100%}
+    .quote{position:relative;border:1px solid var(--border);border-radius:8px 8px 0 8px;padding:clamp(18px,3vw,28px);background:var(--surface);color:var(--white);font-size:clamp(17px,2.3vw,22px);font-weight:500}
+    .qmark{position:absolute;font-size:30px;color:var(--accent);background:var(--surface);padding:0 8px;line-height:1}
+    .qmark.tl{top:-14px;left:14px}.qmark.br{bottom:-18px;right:16px}
+    .quote-author{border:1px solid var(--border);border-top:none;border-radius:0 0 8px 8px;padding:10px 16px;width:fit-content;margin-left:auto;color:var(--accent);background:var(--surface);font-size:13px}
+    section.block{padding:0 0 clamp(56px,8vw,96px)}
+    .sec-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:clamp(22px,4vw,40px);flex-wrap:wrap}
     .hgroup{display:flex;align-items:center;gap:16px;flex:1 1 220px;min-width:0}
-    .hgroup h2{font-size:clamp(24px,3.5vw,32px);font-weight:500;color:var(--white);white-space:nowrap}
+    .hgroup h2{font-size:clamp(24px,3.4vw,30px);font-weight:600;color:var(--white);white-space:nowrap}
     .hgroup h2 span{color:var(--primary)}
-    .hgroup .line{height:1px;background:var(--primary);flex:1;min-width:40px;max-width:511px}
-    .hgroup .line.mid{max-width:326px}
-    .hgroup .line.sm{max-width:239px}
-    .hgroup .line.xs{max-width:127px}
-    .view-all{color:var(--white);white-space:nowrap}.view-all:hover{text-decoration:underline}
-    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-    .card{border:1px solid var(--gray);min-width:0;display:flex;flex-direction:column}
-    .card .thumb{height:201px;border-bottom:1px solid var(--gray);overflow:hidden;background:#1f2329}
+    .hgroup .line{height:1px;background:linear-gradient(90deg,var(--primary),transparent);flex:1;min-width:40px;max-width:480px}
+    .view-all{color:var(--blue);white-space:nowrap;font-size:14px}.view-all:hover{text-decoration:underline}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{border:1px solid var(--border);border-radius:10px;background:var(--surface);min-width:0;display:flex;flex-direction:column;overflow:hidden;transition:border-color .2s,transform .2s}
+    .card:hover{border-color:var(--blue);transform:translateY(-3px)}
+    .card .thumb{height:176px;border-bottom:1px solid var(--border);overflow:hidden;background:#0b0f19;position:relative}
     .card .thumb img{width:100%;height:100%;object-fit:cover}
-    .card .tags{padding:8px;border-bottom:1px solid var(--gray);color:var(--gray);font-size:14px}
-    .card .body{padding:16px;display:flex;flex-direction:column;gap:16px;flex:1}
-    .card h3{font-size:clamp(20px,2.5vw,24px);font-weight:500;color:var(--white)}
-    .card p{color:var(--gray)}
-    .actions{display:flex;gap:16px;flex-wrap:wrap;margin-top:auto}
+    .card .thumb.poster{display:flex;flex-direction:column;justify-content:space-between;padding:18px;background:linear-gradient(135deg,#13192f 0%,#0b0f19 100%)}
+    .poster-kicker{font-size:11px;color:var(--accent);letter-spacing:.08em;text-transform:uppercase}
+    .poster-title{font-size:24px;font-weight:700;color:var(--white);line-height:1.2}
+    .poster-sub{font-size:12px;color:var(--muted)}
+    .poster.alt{background:linear-gradient(135deg,#1c1632 0%,#0b0f19 100%)}
+    .poster.alt .poster-kicker{color:var(--primary)}
+    .card .tags{padding:8px 12px;border-bottom:1px solid var(--border);display:flex;flex-wrap:wrap;gap:6px}
+    .tag{font-size:11px;color:var(--blue);background:rgba(122,162,247,.1);border:1px solid rgba(122,162,247,.25);padding:2px 8px;border-radius:999px}
+    .card .body{padding:16px;display:flex;flex-direction:column;gap:12px;flex:1}
+    .card h3{font-size:20px;font-weight:600;color:var(--white)}
+    .card p{color:var(--gray);font-size:13.5px}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+    .mini-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+    .mini-card{border:1px solid var(--border);border-radius:8px;background:var(--surface);padding:14px 16px;display:flex;flex-direction:column;gap:6px;transition:border-color .2s}
+    .mini-card:hover{border-color:var(--accent)}
+    .mini-card h4{color:var(--white);font-size:15px}
+    .mini-card p{font-size:12.5px;color:var(--muted)}
+    .mini-card a{font-size:12px;color:var(--accent);margin-top:auto;padding-top:4px}
     .skills-row{display:flex;justify-content:space-between;gap:24px}
-    .skills-art{width:349px;min-height:282px;position:relative;flex:0 0 auto}
+    .skills-art{width:320px;min-height:260px;position:relative;flex:0 0 auto}
     .skills-art .dots1{position:absolute;left:0;top:38px}
-    .skills-art .dots2{position:absolute;left:177px;top:143px}
-    .skills-art .rect1{position:absolute;left:227px;top:0;width:86px;height:86px;border:1px solid var(--gray)}
-    .skills-art .rect2{position:absolute;left:297px;top:193px;width:52px;height:52px;border:1px solid var(--gray)}
-    .skills-art .logo-o{position:absolute;left:15px;top:169px;width:113px;height:113px}
-    .skills-groups{display:flex;flex-wrap:wrap;gap:16px;max-width:584px;justify-content:flex-end;align-content:flex-start}
-    .sg{border:1px solid var(--gray);min-width:160px;flex:1 1 178px;max-width:100%}
-    .sg h4{padding:8px;border-bottom:1px solid var(--gray);color:var(--white);font-weight:600;font-size:16px}
-    .sg .items{padding:8px;display:flex;flex-direction:column;gap:8px}
-    .sg .row{display:flex;gap:8px;flex-wrap:wrap}
-    .about-row{display:flex;justify-content:space-between;gap:24px;align-items:flex-start}
-    .about-text{flex:1 1 320px;max-width:515px}
-    .about-text p{margin-bottom:16px}
-    .about-img{flex:0 1 343px;width:343px;max-width:100%;position:relative}
+    .skills-art .dots2{position:absolute;left:165px;top:143px}
+    .skills-art .rect1{position:absolute;left:210px;top:0;width:82px;height:82px;border:1px solid var(--border);border-radius:6px}
+    .skills-art .rect2{position:absolute;left:265px;top:190px;width:52px;height:52px;border:1px solid var(--primary);border-radius:6px;opacity:.6}
+    .skills-art .logo-o{position:absolute;left:12px;top:155px;width:110px;height:110px}
+    .skills-groups{display:flex;flex-wrap:wrap;gap:14px;max-width:620px;justify-content:flex-end;align-content:flex-start}
+    .sg{border:1px solid var(--border);border-radius:8px;background:var(--surface);min-width:170px;flex:1 1 180px}
+    .sg h4{padding:8px 12px;border-bottom:1px solid var(--border);color:var(--white);font-weight:600;font-size:14px}
+    .sg .items{padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:13px}
+    .about-row{display:flex;justify-content:space-between;gap:28px;align-items:flex-start}
+    .about-text{flex:1 1 320px;max-width:540px;font-size:14.5px}
+    .about-text p{margin-bottom:14px}
+    .about-img{flex:0 1 330px;width:330px;max-width:100%;position:relative}
     .about-img img.main{width:100%;height:auto;object-fit:contain}
     .about-img .dots-a{position:absolute;left:-4px;top:12%}
     .about-img .dots-b{position:absolute;right:16px;bottom:18%}
     .contacts-row{display:flex;justify-content:space-between;gap:24px;align-items:flex-start;flex-wrap:wrap}
-    .contacts-left{flex:1 1 280px;max-width:505px;font-weight:500}
-    .contact-box{border:1px solid var(--gray);padding:16px;min-width:0;flex:1 1 260px;max-width:360px}
-    .contact-box h4{color:var(--white);font-weight:600;margin-bottom:16px}
-    .citem{display:flex;align-items:center;gap:8px;margin-top:8px;color:var(--gray);word-break:break-word}
-    .citem img{width:23px;height:23px;flex:0 0 23px}
-    .citem a:hover{color:var(--white)}
-    footer{border-top:1px solid var(--gray);padding:32px 0;margin-top:45px}
-    .foot-top{display:flex;justify-content:space-between;gap:24px;margin-bottom:32px;flex-wrap:wrap}
-    .foot-brand .row1{display:flex;align-items:center;gap:16px 24px;margin-bottom:16px;flex-wrap:wrap}
-    .foot-brand .mail{color:var(--gray);word-break:break-all}
-    .foot-brand .desc{color:var(--white)}
-    .foot-media h3{color:var(--white);font-size:24px;font-weight:500;margin-bottom:12px}
-    .foot-media .icons{display:flex;gap:8px}
-    .foot-media .icons a img{width:32px;height:32px}
-    .copyright{text-align:center;color:var(--gray);font-size:14px}
+    .contacts-left{flex:1 1 280px;max-width:510px;font-size:14.5px}
+    .contact-box{border:1px solid var(--border);border-radius:10px;background:var(--surface);padding:18px;min-width:0;flex:1 1 260px;max-width:380px}
+    .contact-box h4{color:var(--white);font-weight:600;margin-bottom:14px}
+    .citem{display:flex;align-items:center;gap:10px;margin-top:10px;color:var(--gray);word-break:break-word;font-size:13.5px}
+    .citem img{width:22px;height:22px;flex:0 0 22px}
+    .citem a:hover{color:var(--accent)}
+    footer{border-top:1px solid var(--border);padding:32px 0;margin-top:40px}
+    .foot-top{display:flex;justify-content:space-between;gap:24px;margin-bottom:28px;flex-wrap:wrap}
+    .foot-brand .row1{display:flex;align-items:center;gap:16px 24px;margin-bottom:10px;flex-wrap:wrap}
+    .foot-brand .mail{color:var(--muted);word-break:break-all;font-size:13.5px}
+    .foot-brand .desc{color:var(--white);font-size:14px}
+    .foot-media h3{color:var(--white);font-size:18px;font-weight:500;margin-bottom:10px}
+    .foot-media .icons{display:flex;gap:10px}
+    .foot-media .icons a img{width:28px;height:28px}
+    .copyright{text-align:center;color:var(--muted);font-size:13px}
     .dots-grid{display:inline-grid;grid-template-columns:repeat(5,4px);gap:10px 16px}
-    .dots-grid i{width:4px;height:4px;background:var(--gray);border-radius:50%;display:block}
+    .dots-grid i{width:4px;height:4px;background:var(--muted);border-radius:50%;display:block;opacity:.7}
     @media(max-width:900px){
       .media-bar{display:none}
       .hero,.skills-row,.about-row,.contacts-row,.foot-top{flex-direction:column}
@@ -118,34 +151,32 @@
       .hero-image-wrap .person{position:relative;left:0;width:100%;height:auto;max-height:420px}
       .hero-image-wrap .logo-bg,.hero-image-wrap .dots{display:none}
       .status{margin-left:0;max-width:100%}
-      .grid-3{grid-template-columns:repeat(2,1fr)}
+      .grid-3,.mini-row{grid-template-columns:repeat(2,1fr)}
       .skills-art{display:none}
       .skills-groups{justify-content:flex-start;max-width:none}
-      .about-img{width:100%;max-width:420px}
+      .about-img{width:100%;max-width:400px}
       .about-img .dots-a,.about-img .dots-b{display:none}
       .contact-box{max-width:100%}
     }
     @media(max-width:640px){
       .container{padding:0 14px}
-      .header-inner{padding-top:16px;flex-direction:column;align-items:flex-start}
+      .header-inner{padding:14px 0;flex-direction:column;align-items:flex-start}
       nav ul{gap:12px 16px}
-      .grid-3{grid-template-columns:1fr}
+      .grid-3,.mini-row{grid-template-columns:1fr}
       .hgroup .line{display:none}
       .sec-head{align-items:flex-start;flex-direction:column}
-      .card .thumb{height:auto;aspect-ratio:16/10}
-      .quote{padding:20px 16px}
-      .qmark.br{bottom:-14px}
+      .card .thumb{height:160px}
+      .quote{padding:18px 16px}
       .sg{flex:1 1 100%}
-      .foot-brand .row1{flex-direction:column;align-items:flex-start;gap:8px}
     }
   </style>
 </head>
 <body>
   <aside class="media-bar" aria-label="media">
     <div class="line"></div>
-    <a href="https://github.com/Daemon-018" target="_blank" aria-label="GitHub"><img src="assets/Github.svg" alt="GitHub"></a>
-    <a href="https://www.linkedin.com/in/gedela-hemanth-005426373/" target="_blank" aria-label="LinkedIn"><img src="assets/Linkedin.svg" alt="LinkedIn"></a>
-    <a href="https://daemon-018.github.io/" target="_blank" aria-label="Blog"><img src="assets/Dribble.svg" alt="Blog"></a>
+    <a href="https://github.com/Daemon-018" target="_blank" rel="noopener" aria-label="GitHub"><img src="assets/Github.svg" alt="GitHub"></a>
+    <a href="https://www.linkedin.com/in/gedela-hemanth-005426373/" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="assets/Linkedin.svg" alt="LinkedIn"></a>
+    <a href="https://daemon-018.github.io/" target="_blank" rel="noopener" aria-label="Blog"><img src="assets/Dribble.svg" alt="Blog"></a>
   </aside>
 
   <header>
@@ -154,9 +185,10 @@
       <nav>
         <ul>
           <li><a href="#home" class="active"><span>#</span>home</a></li>
-          <li><a href="#works"><span>#</span>works</a></li>
-          <li><a href="#about-me"><span>#</span>about-me</a></li>
-          <li><a href="#contacts"><span>#</span>contacts</a></li>
+          <li><a href="#works"><span>#</span>projects</a></li>
+          <li><a href="#skills"><span>#</span>skills</a></li>
+          <li><a href="#about-me"><span>#</span>about</a></li>
+          <li><a href="#contacts"><span>#</span>contact</a></li>
         </ul>
       </nav>
     </div>
@@ -165,9 +197,13 @@
   <main class="container">
     <section class="hero" id="home">
       <div class="hero-left">
-        <h1>Gedela Hemanth is an <span>aspiring penetration tester</span> and <span>cybersecurity practitioner</span></h1>
-        <p>He focuses on penetration testing, vulnerability assessment, and threat analysis — building local-first security tools in authorized lab environments</p>
-        <a class="btn" href="#contacts">Contact me!!</a>
+        <div class="eyebrow"><span class="dot"></span>BTech Student · Exploring &amp; Building</div>
+        <h1>Gedela Hemanth builds <span>local-first AI</span>, <em>Android tools</em> &amp; security apps</h1>
+        <p>I’m a BTech student developing my engineering skills across AI agents, mobile/Termux tooling, and explainable cybersecurity — learning by shipping open-source projects with zero paid APIs.</p>
+        <div class="hero-ctas">
+          <a class="btn" href="#works">See projects</a>
+          <a class="btn secondary" href="#contacts">Contact me</a>
+        </div>
       </div>
       <div class="hero-right">
         <div class="hero-image-wrap">
@@ -175,82 +211,114 @@
           <img class="person" src="assets/Untitled_design-removebg-preview.png" alt="Gedela Hemanth">
           <div class="dots dots-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
         </div>
-        <div class="status"><span class="sq"></span><span>Currently open to <strong>Cybersecurity Internships</strong></span></div>
+        <div class="status"><span class="sq"></span><span>Open to <strong>Internships, Labs &amp; Collabs</strong></span></div>
       </div>
     </section>
 
     <div class="quote-wrap">
       <div class="quote-inner">
-        <figure class="quote"><span class="qmark tl">"</span>Test only what you own or have explicit authorization to test<span class="qmark br">"</span></figure>
-        <div class="quote-author">- ROE-first</div>
+        <figure class="quote"><span class="qmark tl">&ldquo;</span>Learn by shipping. Build local-first. Test only what you are authorized to test.<span class="qmark br">&rdquo;</span></figure>
+        <div class="quote-author">- @Daemon-018</div>
       </div>
     </div>
 
     <section class="block" id="works">
       <div class="sec-head">
         <div class="hgroup"><h2><span>#</span>projects</h2><div class="line"></div></div>
-        <a class="view-all" href="https://github.com/Daemon-018?tab=repositories" target="_blank">View all ~~&gt;</a>
+        <a class="view-all" href="https://github.com/Daemon-018?tab=repositories" target="_blank" rel="noopener">View all on GitHub --&gt;</a>
       </div>
+
       <div class="grid-3">
         <article class="card">
-          <div class="thumb"><img src="assets/Rectangle 22.jpg" alt="DaemonMind"></div>
-          <div class="tags">Python Termux AI-Agent Security</div>
+          <div class="thumb poster">
+            <span class="poster-kicker">Android · Multi-Agent IDE</span>
+            <div class="poster-title">Monarch AI<br>Terminal</div>
+            <span class="poster-sub">v0.3.0 · Java · Termux</span>
+          </div>
+          <div class="tags"><span class="tag">Java</span><span class="tag">Android</span><span class="tag">AI Agents</span><span class="tag">AppSec</span></div>
           <div class="body">
-            <h3>DaemonMind</h3>
-            <p>Zero-API-key autonomous AI security assistant for Termux (ROE-first, guardrails & audit logging)</p>
-            <div class="actions"><a class="btn" href="https://github.com/Daemon-018/DaemonMind" target="_blank">Live &lt;~&gt;</a></div>
+            <h3>MAT</h3>
+            <p>Pocket-sized Android AI terminal workspace with a 4-agent review pipeline, FinOps token guardrails, embedded Linux shell, and offline AppSec scans.</p>
+            <div class="actions"><a class="btn" href="https://github.com/Daemon-018/MAT" target="_blank" rel="noopener">GitHub &lt;~&gt;</a></div>
           </div>
         </article>
+
         <article class="card">
           <div class="thumb"><img src="assets/Rectangle 22-1.png" alt="phishingan"></div>
-          <div class="tags">JavaScript Python ML Extension</div>
+          <div class="tags"><span class="tag">JavaScript</span><span class="tag">Python</span><span class="tag">ML</span><span class="tag">Extension</span></div>
           <div class="body">
             <h3>phishingan</h3>
-            <p>Local-first, explainable phishing detection for emails and login pages — no API keys, no cloud</p>
-            <div class="actions"><a class="btn" href="https://github.com/Daemon-018/phishingan" target="_blank">Live &lt;~&gt;</a></div>
+            <p>Local-first, explainable phishing detection browser extension for emails and login pages — zero API keys, zero cloud.</p>
+            <div class="actions"><a class="btn" href="https://github.com/Daemon-018/phishingan" target="_blank" rel="noopener">GitHub &lt;~&gt;</a></div>
           </div>
         </article>
+
         <article class="card">
           <div class="thumb"><img src="assets/Rectangle 22-2.png" alt="anbu"></div>
-          <div class="tags">Java Android Static-Analysis</div>
+          <div class="tags"><span class="tag">Java</span><span class="tag">Android</span><span class="tag">Static Analysis</span></div>
           <div class="body">
             <h3>anbu</h3>
-            <p>Explainable static APK risk scanner: 0–100 score with quoted evidence</p>
-            <div class="actions"><a class="btn" href="https://github.com/Daemon-018/anbu" target="_blank">Live &lt;~&gt;</a></div>
+            <p>Explainable static APK risk scanner returning a 0–100 score with quoted evidence, without running the app or needing an API key.</p>
+            <div class="actions"><a class="btn" href="https://github.com/Daemon-018/anbu" target="_blank" rel="noopener">GitHub &lt;~&gt;</a></div>
           </div>
         </article>
+
+        <article class="card">
+          <div class="thumb poster alt">
+            <span class="poster-kicker">On-Device Speech · Edge AI</span>
+            <div class="poster-title">Free Flow<br>Dictation</div>
+            <span class="poster-sub">Kotlin · sherpa-onnx</span>
+          </div>
+          <div class="tags"><span class="tag">Kotlin</span><span class="tag">Android</span><span class="tag">Offline ASR</span></div>
+          <div class="body">
+            <h3>free-flow</h3>
+            <p>Open-source offline + online voice dictation for Android with a floating push-to-talk bubble and OpenAI-compatible API mode.</p>
+            <div class="actions"><a class="btn" href="https://github.com/Daemon-018/free-flow" target="_blank" rel="noopener">GitHub &lt;~&gt;</a></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb"><img src="assets/Rectangle 22.jpg" alt="DaemonMind"></div>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Termux</span><span class="tag">ReAct Agent</span></div>
+          <div class="body">
+            <h3>DaemonMind</h3>
+            <p>Zero-API-key autonomous AI security lab assistant for Termux with self-learning memory, guardrails, and ROE-first workflow.</p>
+            <div class="actions"><a class="btn" href="https://github.com/Daemon-018/DaemonMind" target="_blank" rel="noopener">GitHub &lt;~&gt;</a></div>
+          </div>
+        </article>
+
         <article class="card">
           <div class="thumb"><img src="assets/Rectangle 22-3.png" alt="tmxssh"></div>
-          <div class="tags">Shell Termux OpenSSH</div>
+          <div class="tags"><span class="tag">Bash</span><span class="tag">Termux</span><span class="tag">OpenSSH</span></div>
           <div class="body">
             <h3>tmxssh</h3>
-            <p>One-command Termux SSH server starter for Android with LAN access helpers</p>
-            <div class="actions"><a class="btn" href="https://github.com/Daemon-018/tmxssh" target="_blank">Live &lt;~&gt;</a></div>
+            <p>One-command OpenSSH server starter for Android/Termux over LAN — auto-install, password setup, and QR helper.</p>
+            <div class="actions"><a class="btn" href="https://github.com/Daemon-018/tmxssh" target="_blank" rel="noopener">GitHub &lt;~&gt;</a></div>
           </div>
         </article>
-        <article class="card">
-          <div class="thumb"><img src="assets/Rectangle 22.png" alt="NexH4ck"></div>
-          <div class="tags">Shell Termux APT-Repo</div>
-          <div class="body">
-            <h3>NexH4ck</h3>
-            <p>ROE-first authorized Termux security lab terminal and curated tool catalog</p>
-            <div class="actions"><a class="btn" href="https://github.com/Daemon-018/NexH4ck" target="_blank">Live &lt;~&gt;</a></div>
-          </div>
-        </article>
-        <article class="card">
-          <div class="thumb"><img src="assets/Home.png" alt="Labs"></div>
-          <div class="tags">Kali Nmap Burp Metasploit Wireshark</div>
-          <div class="body">
-            <h3>Security Labs & Automation</h3>
-            <p>Authorized lab practice: recon, vuln scanning, web testing, OSINT and Python automation</p>
-            <div class="actions"><a class="btn secondary" href="https://github.com/Daemon-018?tab=repositories" target="_blank">Cached &gt;=</a></div>
-          </div>
-        </article>
+      </div>
+
+      <div class="mini-row">
+        <div class="mini-card">
+          <h4>Claude-termux</h4>
+          <p>Local Python proxy to run Claude Code CLI on Android/Termux using Ollama models.</p>
+          <a href="https://github.com/Daemon-018/Claude-termux" target="_blank" rel="noopener">View repo -&gt;</a>
+        </div>
+        <div class="mini-card">
+          <h4>NexH4ck</h4>
+          <p>ROE-first Termux security lab terminal with an on-demand curated tool catalog and APT repo.</p>
+          <a href="https://github.com/Daemon-018/NexH4ck" target="_blank" rel="noopener">View repo -&gt;</a>
+        </div>
+        <div class="mini-card">
+          <h4>Notes &amp; Blog</h4>
+          <p>Early cybersecurity write-ups and experiments published on GitHub Pages.</p>
+          <a href="https://daemon-018.github.io/" target="_blank" rel="noopener">Open blog -&gt;</a>
+        </div>
       </div>
     </section>
 
     <section class="block" id="skills">
-      <div class="sec-head"><div class="hgroup"><h2><span>#</span>skills</h2><div class="line sm"></div></div></div>
+      <div class="sec-head"><div class="hgroup"><h2><span>#</span>skills</h2><div class="line"></div></div></div>
       <div class="skills-row">
         <div class="skills-art" aria-hidden="true">
           <div class="dots-grid dots1"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -259,25 +327,25 @@
           <img class="logo-o" src="assets/Style=Outline.svg" alt="">
         </div>
         <div class="skills-groups">
-          <div class="sg"><h4>Languages</h4><div class="items"><div class="row">Python Shell/Bash</div><div class="row">Java JavaScript</div></div></div>
-          <div class="sg"><h4>Security</h4><div class="items"><div class="row">Penetration Testing</div><div class="row">Vulnerability Assessment Threat Analysis</div></div></div>
-          <div class="sg"><h4>Tools</h4><div class="items"><div class="row">Kali Linux Nmap Metasploit</div><div class="row">Burp Suite Wireshark Git</div></div></div>
-          <div class="sg"><h4>Networking</h4><div class="items"><div class="row">TCP/IP Firewalls</div><div class="row">Packet Analysis Network Security</div></div></div>
-          <div class="sg"><h4>Platforms</h4><div class="items"><div class="row">Linux Termux Android</div></div></div>
-          <div class="sg"><h4>Certifications</h4><div class="items"><div class="row">Cisco Ethical Hacker</div><div class="row">Networking Basics Intro to Cybersecurity</div></div></div>
+          <div class="sg"><h4>Languages</h4><div class="items"><span>Python · Kotlin</span><span>Java · JavaScript · Bash</span></div></div>
+          <div class="sg"><h4>AI &amp; Mobile</h4><div class="items"><span>Local-first AI · Ollama</span><span>Android · sherpa-onnx</span></div></div>
+          <div class="sg"><h4>Security</h4><div class="items"><span>Static APK Analysis</span><span>AppSec · Phishing ML · ROE-first</span></div></div>
+          <div class="sg"><h4>Tools</h4><div class="items"><span>Git · GitHub Actions</span><span>Kali · Nmap · Burp · Wireshark</span></div></div>
+          <div class="sg"><h4>Platforms</h4><div class="items"><span>Linux · Termux · Android</span><span>Web Extensions</span></div></div>
+          <div class="sg"><h4>Certifications</h4><div class="items"><span>Cisco Ethical Hacker</span><span>Networking Basics · Intro to Cyber</span></div></div>
         </div>
       </div>
     </section>
 
     <section class="block" id="about-me">
-      <div class="sec-head"><div class="hgroup"><h2><span>#</span>about-me</h2><div class="line mid"></div></div></div>
+      <div class="sec-head"><div class="hgroup"><h2><span>#</span>about-me</h2><div class="line"></div></div></div>
       <div class="about-row">
         <div class="about-text">
-          <p>Hello, i’m Gedela Hemanth!</p>
-          <p>I’m an entry-level cybersecurity practitioner based in Srikakulam, Andhra Pradesh, India. I focus on penetration testing, vulnerability assessment, and threat analysis, practicing in authorized lab environments.</p>
-          <p>I work with Kali Linux, Nmap, Metasploit, Burp Suite, and Wireshark, and I build local-first security tools in Python, Shell, and Java for Linux/Termux and Android — including projects like DaemonMind, phishingan, anbu, tmxssh, and NexH4ck.</p>
-          <p>I’m Cisco certified (Ethical Hacker, Networking Basics, Introduction to Cybersecurity) and currently open to cybersecurity internships and entry-level roles. <em>(Confirm education details before publishing.)</em></p>
-          <a class="btn" href="https://www.linkedin.com/in/gedela-hemanth-005426373/" target="_blank">Read more -&gt;</a>
+          <p>Hi, I’m <strong>Gedela Hemanth</strong> (<code>@Daemon-018</code>) — a BTech student based in Srikakulam, Andhra Pradesh, India.</p>
+          <p>My formal course is in a different direction, and I’m actively exploring software engineering on my own terms — building useful tools across Android, local-first AI, and defensive cybersecurity.</p>
+          <p>I like projects that work offline, respect privacy, and don’t depend on paid API keys. Everything I publish focuses on practical engineering and authorized, ROE-first security testing.</p>
+          <p>I also hold Cisco certifications in Ethical Hacking, Networking Basics, and Introduction to Cybersecurity.</p>
+          <a class="btn" href="https://www.linkedin.com/in/gedela-hemanth-005426373/" target="_blank" rel="noopener">Connect on LinkedIn -&gt;</a>
         </div>
         <div class="about-img">
           <div class="dots-grid dots-a" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -288,16 +356,16 @@
     </section>
 
     <section class="block" id="contacts">
-      <div class="sec-head"><div class="hgroup"><h2><span>#</span>contacts</h2><div class="line xs"></div></div></div>
+      <div class="sec-head"><div class="hgroup"><h2><span>#</span>contact</h2><div class="line"></div></div></div>
       <div class="contacts-row">
         <div class="contacts-left">
-          <p>I’m interested in cybersecurity internship and entry-level opportunities (penetration testing, SOC, vulnerability assessment). However, if you have other request or question, don’t hesitate to contact me</p>
+          <p>I’m open to internships, open-source collaborations, and learning opportunities across software engineering, Android, AI tooling, and cybersecurity. Reach out anytime!</p>
         </div>
         <div class="contact-box">
-          <h4>Message me here</h4>
-          <div class="citem"><img src="assets/Github.svg" alt=""><a href="https://github.com/Daemon-018" target="_blank">@Daemon-018</a></div>
-          <div class="citem"><img src="assets/Linkedin.svg" alt=""><a href="https://www.linkedin.com/in/gedela-hemanth-005426373/" target="_blank">LinkedIn profile</a></div>
-          <div class="citem"><img src="assets/Email.svg" alt=""><a href="mailto:gedelahemanthd018@gmail.com">gedelahemanthd018@gmail.com (confirm)</a></div>
+          <h4>Find me here</h4>
+          <div class="citem"><img src="assets/Github.svg" alt=""><a href="https://github.com/Daemon-018" target="_blank" rel="noopener">github.com/Daemon-018</a></div>
+          <div class="citem"><img src="assets/Linkedin.svg" alt=""><a href="https://www.linkedin.com/in/gedela-hemanth-005426373/" target="_blank" rel="noopener">LinkedIn profile</a></div>
+          <div class="citem"><img src="assets/Email.svg" alt=""><a href="mailto:gedelahemanthd018@gmail.com">gedelahemanthd018@gmail.com</a></div>
         </div>
       </div>
     </section>
@@ -308,18 +376,18 @@
       <div class="foot-top">
         <div class="foot-brand">
           <div class="row1"><a class="logo" href="#home"><span class="logo-mark"></span>Daemon-018</a><span class="mail">gedelahemanthd018@gmail.com</span></div>
-          <div class="desc">Aspiring penetration tester and cybersecurity practitioner</div>
+          <div class="desc">BTech student · Local-first AI · Android · Defensive Security</div>
         </div>
         <div class="foot-media">
           <h3>Media</h3>
           <div class="icons">
-            <a href="https://github.com/Daemon-018" target="_blank"><img src="assets/Github.svg" alt="GitHub"></a>
-            <a href="https://www.linkedin.com/in/gedela-hemanth-005426373/" target="_blank"><img src="assets/Linkedin.svg" alt="LinkedIn"></a>
-            <a href="https://daemon-018.github.io/" target="_blank"><img src="assets/Dribble.svg" alt="Blog"></a>
+            <a href="https://github.com/Daemon-018" target="_blank" rel="noopener"><img src="assets/Github.svg" alt="GitHub"></a>
+            <a href="https://www.linkedin.com/in/gedela-hemanth-005426373/" target="_blank" rel="noopener"><img src="assets/Linkedin.svg" alt="LinkedIn"></a>
+            <a href="https://daemon-018.github.io/" target="_blank" rel="noopener"><img src="assets/Dribble.svg" alt="Blog"></a>
           </div>
         </div>
       </div>
-      <div class="copyright">© Copyright 2026. Made by @Daemon-018 · Design inspired by <a href="https://www.figma.com/community/file/1164933568884615740/portfolio" target="_blank" style="text-decoration:underline">Elias (CC BY 4.0)</a></div>
+      <div class="copyright">© 2026 @Daemon-018 · Layout inspired by <a href="https://www.figma.com/community/file/1164933568884615740/portfolio" target="_blank" rel="noopener" style="text-decoration:underline">Elias (CC BY 4.0)</a></div>
     </div>
   </footer>
 </body>
